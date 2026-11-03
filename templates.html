@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head><meta charset='utf-8'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='viewport' content='width=device-width,initial-scale=1'><title>模板下载 - 第二课堂工作台</title><link rel='stylesheet' href='css/style.css'></head>
+<body>
+<header id='site-header'></header>
+<main>
+<section class='page-hero'><div class='wrap'><h1>模板下载</h1><p>本页提供办理活动申请与时长补录所需的表格模板，建议先在线预览确认版本，再下载 Word 原件填写。</p></div></section>
+<section class='section'><div class='wrap'>
+<div class='hint'>下载后用 Word 或 WPS 打开填写。模板中的红色字为填写提示，提交前请全部删除。需要签字盖章的地方，打印签好后扫描或拍照，连同电子版一起发给我们。</div>
+<div class='notice-tools'><div class='seg' id='seg'><button type='button' data-v='all' aria-pressed='true'>全部</button><button type='button' data-v='活动申请' aria-pressed='false'>活动申请</button><button type='button' data-v='时长补录' aria-pressed='false'>时长补录</button></div></div>
+<div class='tpl-grid' id='grid'></div>
+</div></section>
+</main>
+<footer id='site-footer'></footer>
+<script src='js/data.js'></script>
+<script src='js/common.js'></script>
+<script>
+(function(){
+  var S=SITE,E=WB.esc,T=S.templates;
+  var grid=document.getElementById('grid'),seg=document.getElementById('seg');
+  grid.innerHTML=T.map(function(t){return `<article class='card tpl' id='${t.id}' data-use='${E(t.use)}'><div class='tpl-top'><span class='file-badge'>DOC</span><div><h3>${E(t.title)}</h3><span class='tpl-meta'>适用于${E(t.use)}，Word 文件 ${E(t.size)}</span></div></div><p>${E(t.desc)}</p><div class='tpl-actions'><button type='button' class='btn btn-red btn-sm' data-preview='${t.id}'>在线预览</button><a class='btn btn-line btn-sm' href='${E(t.docx)}' download>下载 Word</a><a class='btn btn-line btn-sm' href='${E(t.pdf)}' download>下载 PDF</a></div></article>`}).join('');
+  seg.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var v=b.getAttribute('data-v');
+    seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    grid.querySelectorAll('.tpl').forEach(function(c){c.hidden=!(v==='all'||c.getAttribute('data-use')===v);});
+  });
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-preview]');if(!b)return;
+    var t=T.filter(function(x){return x.id===b.getAttribute('data-preview');})[0];
+    WB.openModal({title:t.title,src:t.pdf,actions:[{label:'下载 Word',href:t.docx,download:true}]});
+  });
+  if(location.hash){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}
+})();
+</script>
+</body>
+</html>

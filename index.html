@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head><meta charset='utf-8'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='viewport' content='width=device-width,initial-scale=1'><title>第二课堂工作台</title><link rel='stylesheet' href='css/style.css'></head>
+<body>
+<header id='site-header'></header>
+<main>
+<section class='hero'><div class='wrap'><h1><span>先进制造学院</span><span>第二课堂活动申请</span><span>与时长补录服务平台</span></h1><p>本平台由先进制造学院团委实践部维护，统一受理第二课堂活动申请与活动时长补录事务。请在办理前查阅办事流程，按要求下载并填写相应表格。</p><div class='hero-actions'><a class='btn btn-gold' href='guide.html'>查看办事流程</a><a class='btn btn-white' href='templates.html'>下载表格模板</a></div></div></section>
+<div class='wrap'><div class='quick'><a href='guide.html#review'><h3>活动申请</h3><p>活动举办前提交，至少提前 5 个工作日</p></a><a href='guide.html#supplement'><h3>时长补录</h3><p>活动结束后 30 天内申请</p></a><a href='templates.html'><h3>模板下载</h3><p>申请表、策划案、补录表、劳动教育附件</p></a></div></div>
+<section class='section'><div class='wrap'><div class='section-head'><div><h2>最新通知公告</h2><p class='lead'>办理安排与材料要求以本栏发布内容为准</p></div><a class='btn btn-line btn-sm' href='notice.html'>查看全部通知</a></div><div class='card' style='padding:0' id='latest'></div></div></section>
+<section class='section tight'><div class='wrap feature'><div class='card'><h3>视频教程</h3><p>完整演示从材料准备到办理完成的全过程，建议首次办理的同学先行观看。</p><a class='btn btn-red' href='video.html'>观看视频</a></div><div class='card'><h3>联系我们</h3><p>办理材料请统一发送至部门邮箱；如有疑问，可与负责人直接联系。</p><a class='btn btn-line' href='contact.html'>查看联系方式</a></div></div></section>
+</main>
+<footer id='site-footer'></footer>
+<script src='js/data.js'></script>
+<script src='js/common.js'></script>
+<script>
+(function(){
+  var S=SITE,E=WB.esc;
+  document.getElementById('latest').innerHTML=S.notices.slice(0,3).map(function(n){return `<a class='nrow' href='notice.html#${n.id}'>${n.pinned?`<span class='pin'>置顶</span>`:`<span class='pin pin-blank' aria-hidden='true'></span>`}<span class='n-title'>${E(n.title)}</span><span class='n-date'>${E(n.date)}</span></a>`}).join('');
+})();
+</script>
+</body>
+</html>

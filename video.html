@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head><meta charset='utf-8'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='viewport' content='width=device-width,initial-scale=1'><title>视频教程 - 第二课堂工作台</title><link rel='stylesheet' href='css/style.css'></head>
+<body>
+<header id='site-header'></header>
+<main>
+<section class='page-hero'><div class='wrap'><h1>视频教程</h1><p>本视频完整演示从材料准备到办理完成的全过程，建议首次办理的同学先行观看，以减少材料退回。</p></div></section>
+<section class='section'><div class='wrap video-grid'>
+<div><div class='player' id='player'></div><h2 style='font-size:22px;margin-top:16px' id='vt'></h2></div>
+<aside><h3 style='margin-bottom:10px' id='ch-title'>视频章节</h3><div class='chapters' id='chapters'></div><div class='card' style='margin-top:16px'><p class='lead' style='margin:0 0 12px'>视频打不开，或者想用手机在视频网站看：</p><a class='btn btn-line btn-sm' id='ext' target='_blank' rel='noopener'></a></div></aside>
+</div></section>
+</main>
+<footer id='site-footer'></footer>
+<script src='js/data.js'></script>
+<script src='js/common.js'></script>
+<script>
+(function(){
+  var V=SITE.video,E=WB.esc;
+  var player=document.getElementById('player'),vid=null,ok=false;
+  document.getElementById('vt').textContent=V.title;
+  var ext=document.getElementById('ext');ext.href=V.external.url;ext.textContent=V.external.label;
+  function fail(){
+    ok=false;
+    player.innerHTML=`<div style='display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:#fff;background:#2a1014'><div><p style='font-size:18px;font-weight:600'>视频文件还没有放进来</p><p style='margin:8px 0 16px;opacity:.85;max-width:30em'>把视频命名为 tutorial.mp4，放进 assets/video 文件夹就能在这里播放。现在可以先到视频网站观看。</p><a class='btn btn-gold btn-sm' href='${E(V.external.url)}' target='_blank' rel='noopener'>${E(V.external.label)}</a></div></div>`;
+  }
+  if(V.type==='embed'&&V.embedUrl){
+    player.innerHTML=`<iframe src='${E(V.embedUrl)}' title='${E(V.title)}' allowfullscreen referrerpolicy='no-referrer'></iframe>`;
+    document.getElementById('ch-title').hidden=true;document.getElementById('chapters').hidden=true;
+  }else{
+    player.innerHTML=`<video controls preload='metadata' playsinline poster='${E(V.poster)}'><source src='${E(V.src)}' type='video/mp4'></video>`;
+    vid=player.querySelector('video');ok=true;
+    vid.querySelector('source').addEventListener('error',fail);
+  }
+  function mmss(t){var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+  var ch=document.getElementById('chapters');
+  ch.innerHTML=V.chapters.map(function(c,i){return `<button type='button' class='chapter' data-i='${i}'><time>${mmss(c.t)}</time><span>${E(c.label)}</span></button>`}).join('');
+  ch.addEventListener('click',function(e){
+    var b=e.target.closest('[data-i]');if(!b)return;
+    if(!ok||!vid){WB.toast('视频还没有加载，暂时不能跳转');return;}
+    vid.currentTime=V.chapters[+b.getAttribute('data-i')].t;
+    var p=vid.play();if(p&&p.catch)p.catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>

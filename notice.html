@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head><meta charset='utf-8'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='viewport' content='width=device-width,initial-scale=1'><title>通知公告 - 第二课堂工作台</title><link rel='stylesheet' href='css/style.css'></head>
+<body>
+<header id='site-header'></header>
+<main>
+<section class='page-hero'><div class='wrap'><h1>通知公告</h1><p>本栏发布第二课堂活动申请与时长补录相关的通知与办理安排，请各部门及学生组织及时查阅。</p></div></section>
+<section class='section'><div class='wrap'>
+<div class='notice-tools'><p class='lead' style='margin:0'>共 <b id='cnt'></b> 条，按发布时间排列</p><input class='search' id='q' type='search' placeholder='输入关键词搜索通知' aria-label='搜索通知'></div>
+<div id='list'></div>
+</div></section>
+</main>
+<footer id='site-footer'></footer>
+<script src='js/data.js'></script>
+<script src='js/common.js'></script>
+<script>
+(function(){
+  var S=SITE,E=WB.esc;
+  var N=S.notices.slice().sort(function(a,b){var p=(b.pinned?1:0)-(a.pinned?1:0);if(p)return p;return a.date<b.date?1:-1;});
+  var kw='';
+  var list=document.getElementById('list'),qi=document.getElementById('q'),cnt=document.getElementById('cnt');
+  function render(){
+    var k=kw.trim().toLowerCase();
+    var rows=N.filter(function(n){
+      if(!k)return true;
+      return (n.title+n.body.join('')).toLowerCase().indexOf(k)>=0;
+    });
+    cnt.textContent=rows.length;
+    if(!rows.length){
+      list.innerHTML="<div class='empty'><p>没有找到符合条件的通知。</p><p style='margin-top:12px'><button type='button' class='btn btn-line btn-sm' id='reset'>清除搜索</button></p></div>";
+      document.getElementById('reset').addEventListener('click',function(){kw='';qi.value='';render();});
+      return;
+    }
+    var base=location.href.split('#')[0];
+    list.innerHTML=rows.map(function(n){
+      var files=(n.files||[]).map(function(f){return `<a class='btn btn-line btn-sm' href='${E(f.href)}' download>${E(f.label)}</a>`}).join('');
+      return `<details class='notice' id='${n.id}'><summary>${n.pinned?`<span class='pin'>置顶</span>`:''}<span class='n-title'>${E(n.title)}</span><span class='n-date'>${E(n.date)}</span></summary><div class='n-body'>${n.body.map(function(p){return `<p>${E(p)}</p>`}).join('')}<div class='n-files'>${files}<button type='button' class='btn btn-line btn-sm' data-copy='${E(base+'#'+n.id)}' data-label='通知链接'>复制本条链接</button></div></div></details>`;
+    }).join('');
+  }
+  function openHash(){
+    var id=location.hash.slice(1);if(!id)return;
+    var el=document.getElementById(id);
+    if(!el){kw='';qi.value='';render();el=document.getElementById(id);}
+    if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView({block:'center'});}
+  }
+  qi.addEventListener('input',function(){kw=qi.value;render();});
+  window.addEventListener('hashchange',openHash);
+  render();openHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head><meta charset='utf-8'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='viewport' content='width=device-width,initial-scale=1'><title>办事流程 - 第二课堂工作台</title><link rel='stylesheet' href='css/style.css'></head>
+<body>
+<header id='site-header'></header>
+<main>
+<section class='page-hero'><div class='wrap'><h1>办事流程</h1><p>本页列明活动申请与时长补录的办理条件、材料要求及办理时限，并附部门内部办理流程与常见问题解答，供各部门及学生组织办理前查阅。</p></div></section>
+<section class='section'><div class='wrap'><div class='tabs' role='tablist' id='tabs'></div><div id='panels'></div></div></section>
+</main>
+<footer id='site-footer'></footer>
+<script src='js/data.js'></script>
+<script src='js/common.js'></script>
+<script>
+(function(){
+  var F=SITE.flows,E=WB.esc,keys=['review','supplement','internal','faq'];
+  var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+  tabs.innerHTML=keys.map(function(k){return `<button type='button' class='tab' role='tab' id='tab-${k}' aria-controls='p-${k}' data-k='${k}'>${E(F[k].title)}</button>`}).join('');
+  function body(k){
+    var f=F[k];
+    if(k==='faq'){
+      return SITE.faq.map(function(x){return `<details class='faq'><summary>${E(x.q)}</summary><div>${E(x.a)}</div></details>`}).join('');
+    }
+    return `<ol class='steps'>${f.steps.map(function(s){return `<li class='step'><h3>${E(s.t)}</h3><p>${E(s.d)}</p>${s.items?`<div class='chips'>${s.items.map(function(i){return `<span class='chip'>${E(i)}</span>`}).join('')}</div>`:''}${s.link?`<a class='btn btn-line btn-sm' href='${E(s.link.href)}'>${E(s.link.label)}</a>`:''}</li>`}).join('')}</ol>`;
+  }
+  panels.innerHTML=keys.map(function(k){return `<div class='panel' role='tabpanel' id='p-${k}' aria-labelledby='tab-${k}' hidden><p class='lead' style='margin:0 0 24px'>${E(F[k].intro)}</p>${body(k)}</div>`}).join('');
+  function show(k,push){
+    if(keys.indexOf(k)<0)k='review';
+    keys.forEach(function(x){var on=x===k;document.getElementById('p-'+x).hidden=!on;var t=document.getElementById('tab-'+x);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});
+    var p=document.getElementById('p-'+k);
+    p.classList.remove('panel-in');void p.offsetWidth;p.classList.add('panel-in');
+    if(push)history.replaceState(null,'','#'+k);
+  }
+  tabs.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)show(b.getAttribute('data-k'),true);});
+  tabs.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+    var i=keys.indexOf(document.activeElement.getAttribute('data-k'));
+    if(i<0)return;
+    var n=keys[(i+(e.key==='ArrowRight'?1:keys.length-1))%keys.length];
+    show(n,true);document.getElementById('tab-'+n).focus();
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

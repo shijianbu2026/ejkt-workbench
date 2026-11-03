@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head><meta charset='utf-8'><meta name='robots' content='noindex,nofollow,noarchive'><meta name='viewport' content='width=device-width,initial-scale=1'><title>联系我们 - 第二课堂工作台</title><link rel='stylesheet' href='css/style.css'></head>
+<body>
+<header id='site-header'></header>
+<main>
+<section class='page-hero'><div class='wrap'><h1>联系我们</h1><p>办理材料请统一发送至部门邮箱；办理过程中如有疑问，可与下列负责人联系。</p></div></section>
+<section class='section'><div class='wrap'>
+<h2 style='margin-bottom:6px'>部门邮箱</h2>
+<p class='lead' style='margin:0 0 16px' id='hours'></p>
+<div class='card'><div class='mail-row'><strong id='mail'></strong><div style='display:flex;gap:8px;flex-wrap:wrap'><button type='button' class='btn btn-red btn-sm' id='cm'>复制邮箱</button><a class='btn btn-line btn-sm' id='sm'>发送邮件</a></div></div><p class='lead' style='margin-top:12px'>邮件标题请这样写：活动申请用【活动申请】活动名称-主办单位，时长补录用【时长补录】活动名称-主办单位。</p></div>
+</div></section>
+<section class='section tight'><div class='wrap'>
+<h2 style='margin-bottom:16px'>办理联系人</h2>
+<div class='people' id='people'></div>
+</div></section>
+</main>
+<footer id='site-footer'></footer>
+<script src='js/data.js'></script>
+<script src='js/common.js'></script>
+<script>
+(function(){
+  var S=SITE,E=WB.esc;
+  document.getElementById('hours').textContent=S.mailNote;
+  document.getElementById('mail').textContent=S.email;
+  document.getElementById('cm').addEventListener('click',function(){WB.copy(S.email,'邮箱');});
+  document.getElementById('sm').href='mailto:'+S.email;
+  document.getElementById('people').innerHTML=S.contacts.map(function(p){
+    return `<div class='card person'><div class='person-head'><span class='avatar'>${E(p.name.charAt(0))}</span><div><h3>${E(p.name)}</h3><span class='role'>${E(p.role)}</span></div></div><div class='kv'><span>班别</span><b>${E(p.cls)}</b></div><div class='kv'><span>电话</span><b>${E(p.phone)}</b><button type='button' class='copy' data-copy='${E(p.phone)}' data-label='电话号码'>复制</button></div><div class='kv kv-stack'><span>邮箱</span><button type='button' class='copy' data-copy='${E(p.mail)}' data-label='邮箱'>复制</button><b>${E(p.mail)}</b></div></div>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>
