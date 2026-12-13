@@ -7,7 +7,7 @@
   var h=document.getElementById('site-header');
   if(h){
     h.className='site-header';
-    h.innerHTML=`<div class='wrap'><a class='brand' href='index.html' aria-label='返回首页'><img src='assets/school-emblem.png' alt='广东工业大学校徽'><img src='assets/cyl-emblem.png' alt='共青团团徽'><span class='sep'></span><span class='brand-name'>${esc(S.name)}<span class='brand-sub'>${esc(S.school)}${esc(S.college)} ${esc(S.dept)}</span></span></a><button class='menu-btn' type='button' aria-expanded='false' aria-controls='nav'>菜单</button><nav class='nav' id='nav' aria-label='主导航'>${NAV.map(function(n){return `<a href='${n[0]}'${n[0]===cur?` aria-current='page'`:''}>${n[1]}</a>`}).join('')}</nav></div>`;
+    h.innerHTML=`<div class='wrap'><a class='brand' href='index.html' aria-label='返回首页'><img src='assets/cyl-emblem.png' alt='共青团团徽'><img src='assets/school-emblem.png' alt='广东工业大学校徽'><span class='sep'></span><span class='brand-name'>${esc(S.name)}<span class='brand-sub'>${esc(S.school)}${esc(S.college)} ${esc(S.dept)}</span></span></a><button class='menu-btn' type='button' aria-expanded='false' aria-controls='nav'>菜单</button><nav class='nav' id='nav' aria-label='主导航'>${NAV.map(function(n){return `<a href='${n[0]}'${n[0]===cur?` aria-current='page'`:''}>${n[1]}</a>`}).join('')}</nav></div>`;
     var mb=h.querySelector('.menu-btn');
     mb.addEventListener('click',function(){var o=h.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'收起':'菜单';});
   }
