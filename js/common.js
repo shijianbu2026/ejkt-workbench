@@ -41,7 +41,7 @@
     var m=getModal();lastFocus=document.activeElement;
     m.querySelector('#wb-mt').textContent=o.title;
     m.querySelector('.modal-actions').innerHTML=(o.actions||[]).map(function(a){return `<a class='btn btn-red btn-sm' href='${esc(a.href)}'${a.download?' download':''}>${esc(a.label)}</a>`}).join('');
-    m.querySelector('.modal-body').innerHTML=`<iframe src='${esc(o.src)}' title='${esc(o.title)}'></iframe>`;
+    m.querySelector('.modal-body').innerHTML=o.html?o.html:`<iframe src='${esc(o.src)}' title='${esc(o.title)}'></iframe>`;
     m.classList.add('open');
     m.querySelector('[data-close]').focus();
   }

@@ -14,15 +14,31 @@
 (function(){
   var F=SITE.flows,E=WB.esc,keys=['review','supplement','internal','faq'];
   var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+  var M={};
   tabs.innerHTML=keys.map(function(k){return `<button type='button' class='tab' role='tab' id='tab-${k}' aria-controls='p-${k}' data-k='${k}'>${E(F[k].title)}</button>`}).join('');
   function body(k){
     var f=F[k];
     if(k==='faq'){
       return SITE.faq.map(function(x){return `<details class='faq'><summary>${E(x.q)}</summary><div>${E(x.a)}</div></details>`}).join('');
     }
-    return `<ol class='steps'>${f.steps.map(function(s){return `<li class='step'><h3>${E(s.t)}</h3><p>${E(s.d)}</p>${s.items?`<div class='chips'>${s.items.map(function(i){return `<span class='chip'>${E(i)}</span>`}).join('')}</div>`:''}${s.link?`<a class='btn btn-line btn-sm' href='${E(s.link.href)}'>${E(s.link.label)}</a>`:''}</li>`}).join('')}</ol>`;
+    return `<ol class='steps'>${f.steps.map(function(s,si){
+      var id=k+'-'+si,out=`<li class='step${s.warn?' warn':''}'><h3>${E(s.t)}</h3>`;
+      if(s.subs){out+=`<ol class='substeps'>${s.subs.map(function(x){return `<li>${x.t?`<strong>${E(x.t)}：</strong>`:''}${E(x.d||'')}</li>`}).join('')}</ol>`;}
+      if(s.d){out+=`<p>${E(s.d)}</p>`;}
+      if(s.items){out+=`<div class='chips'>${s.items.map(function(i){return `<span class='chip'>${E(i)}</span>`}).join('')}</div>`;}
+      if(s.link){
+        if(s.link.modal){M[id]=s.link.modal;out+=`<button type='button' class='btn btn-line btn-sm' data-modal='${id}'>${E(s.link.label)}</button>`;}
+        else{out+=`<a class='btn btn-line btn-sm' href='${E(s.link.href)}'>${E(s.link.label)}</a>`;}
+      }
+      return out+'</li>';
+    }).join('')}</ol>`;
   }
   panels.innerHTML=keys.map(function(k){return `<div class='panel' role='tabpanel' id='p-${k}' aria-labelledby='tab-${k}' hidden><p class='lead' style='margin:0 0 24px'>${E(F[k].intro)}</p>${body(k)}</div>`}).join('');
+  panels.addEventListener('click',function(e){
+    var b=e.target.closest('[data-modal]');if(!b)return;
+    var m=M[b.getAttribute('data-modal')];if(!m)return;
+    WB.openModal({title:m.title,html:`<div class='modal-pad'><ol>${m.items.map(function(x){return `<li><strong>${E(x.t)}</strong>${x.d?`——${E(x.d)}`:''}</li>`}).join('')}</ol></div>`});
+  });
   function show(k,push){
     if(keys.indexOf(k)<0)k='review';
     keys.forEach(function(x){var on=x===k;document.getElementById('p-'+x).hidden=!on;var t=document.getElementById('tab-'+x);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;});

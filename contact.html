@@ -24,7 +24,7 @@
   document.getElementById('hours').textContent=S.mailNote;
   document.getElementById('mail').textContent=S.email;
   document.getElementById('cm').addEventListener('click',function(){WB.copy(S.email,'邮箱');});
-  document.getElementById('sm').href='mailto:'+S.email;
+  var sm=document.getElementById('sm');sm.href='https://mail.163.com';sm.target='_blank';sm.rel='noopener';
   document.getElementById('people').innerHTML=S.contacts.map(function(p){
     return `<div class='card person'><div class='person-head'><span class='avatar'>${E(p.name.charAt(0))}</span><div><h3>${E(p.name)}</h3><span class='role'>${E(p.role)}</span></div></div><div class='kv'><span>班别</span><b>${E(p.cls)}</b></div><div class='kv'><span>电话</span><b>${E(p.phone)}</b><button type='button' class='copy' data-copy='${E(p.phone)}' data-label='电话号码'>复制</button></div><div class='kv kv-stack'><span>邮箱</span><button type='button' class='copy' data-copy='${E(p.mail)}' data-label='邮箱'>复制</button><b>${E(p.mail)}</b></div></div>`;
   }).join('');
